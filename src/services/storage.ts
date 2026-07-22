@@ -45,7 +45,11 @@ export async function encryptPat(plainText: string): Promise<string> {
   const key = await deriveKey()
   const iv = crypto.getRandomValues(new Uint8Array(12))
   const encoded = new TextEncoder().encode(plainText)
-  const cipherBuffer = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded)
+  const cipherBuffer = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: toArrayBuffer(iv) },
+    key,
+    toArrayBuffer(encoded),
+  )
   const cipher = new Uint8Array(cipherBuffer)
   return `${toBase64(iv)}.${toBase64(cipher)}`
 }
@@ -61,7 +65,11 @@ export async function decryptPat(encrypted: string): Promise<string> {
   const key = await deriveKey()
   const iv = fromBase64(parts[0])
   const cipher = fromBase64(parts[1])
-  const plainBuffer = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, toArrayBuffer(cipher))
+  const plainBuffer = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: toArrayBuffer(iv) },
+    key,
+    toArrayBuffer(cipher),
+  )
   return new TextDecoder().decode(plainBuffer)
 }
 

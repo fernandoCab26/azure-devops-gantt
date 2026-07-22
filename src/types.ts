@@ -14,12 +14,19 @@ export interface AzureIteration {
   path: string
   startDate?: string
   finishDate?: string
+  attributes?: {
+    startDate?: string
+    finishDate?: string
+  }
 }
 
 export interface GanttTaskNode {
   id: string
   title: string
   parentTitle: string
+  parentId: string
+  workItemType: string
+  assignedTo?: string
   start: Date
   plannedEnd?: Date
   realEnd?: Date
@@ -31,6 +38,8 @@ export interface GanttTaskNode {
 export interface GanttParentNode {
   id: string
   title: string
+  workItemType: string
+  assignedTo?: string
   tasks: GanttTaskNode[]
 }
 
@@ -39,10 +48,16 @@ export interface GanttRow {
   title: string
   level: number
   kind: 'parent' | 'task'
-  parentId?: string
+  workItemId: string
+  itemType: string
+  assignedTo?: string
+  parentWorkItemId?: string
+  workItemUrl?: string
   plannedStart?: Date
   plannedEnd?: Date
   realStart?: Date
   realEnd?: Date
+  plannedHours?: number
+  realHours?: number
   state?: string
 }
